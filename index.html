@@ -1323,18 +1323,19 @@ function build() {
   watch(); return true;
 }
 
-// 手机上没有悬停：滚到屏幕中间的窗自动放一段
+// 手机上没有悬停：窗在屏幕中间停稳了才放一段。开场和快速滑过的窗不下载预览，省流量
 let io = null;
+const settle = a => { clearTimeout(a._wait); a._wait = setTimeout(() => { if (a._mid) a._play(); }, 450); };
 function watch() {
   if (io) io.disconnect(); if (!noHover || !('IntersectionObserver' in window)) return;
-  io = new IntersectionObserver(es => es.forEach(e => { const a = e.target; a._mid = e.isIntersecting; GL?.lean(a, e.isIntersecting); e.isIntersecting ? a._play() : a._stop(); }), { rootMargin: '-38% 0px -38% 0px' });
+  io = new IntersectionObserver(es => es.forEach(e => { const a = e.target; a._mid = e.isIntersecting; GL?.lean(a, e.isIntersecting); if (e.isIntersecting) settle(a); else { clearTimeout(a._wait); a._stop(); } }), { rootMargin: '-38% 0px -38% 0px' });
   rooms.forEach(r => io.observe(r));
 }
 
 // 电闸：不符合心情的窗熄灯，不重新排版
 const MOODS = ['放松', '动脑', '手速', '故事', '双人']; let mood = '';
 const fits = g => !mood || (g.moods || []).includes(mood);
-function setOn(r, on) { r.classList.toggle('on', on); r.classList.toggle('dim', !on); if (!on) r._stop(); else if (r._mid || r._lean) r._play(); GL?.lamp(r, on); }
+function setOn(r, on) { r.classList.toggle('on', on); r.classList.toggle('dim', !on); if (!on) r._stop(); else if (r._lean) r._play(); else if (r._mid) settle(r); GL?.lamp(r, on); }
 let wave = 0;
 function applyMood(stagger) { const id = ++wave; rooms.forEach((r, i) => { const on = fits(GAMES[i]); stagger ? setTimeout(() => { if (id === wave) setOn(r, on); }, stagger * i) : setOn(r, on); }); }
 const used = MOODS.filter(m => GAMES.some(g => (g.moods || []).includes(m)));
