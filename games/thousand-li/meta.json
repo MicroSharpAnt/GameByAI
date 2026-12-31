@@ -1,0 +1,12 @@
+{
+  "slug": "thousand-li",
+  "title": "千里江山",
+  "tagline": "一片片拼出青绿长卷，江通了有船走，画完正好灯火初上",
+  "genre": "六边形拼图",
+  "tags": ["放松", "拼图", "国风"],
+  "duration": "12 分钟一幅",
+  "players": 1,
+  "controls": { "desktop": "移动预览，滚轮或右键转动，点击落笔，拖动移画", "touch": "点一下预览，再点落笔；单指移画，双指缩放" },
+  "colors": { "bg": "#17242b", "fg": "#d8c08c", "accent": "#a8301d" },
+  "best": { "key": "ccgame:thousand-li:best", "path": "", "label": "最远 {v} 里" }
+}

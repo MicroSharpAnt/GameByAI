@@ -1,0 +1,15 @@
+{
+  "slug": "make-a-sun",
+  "title": "攒颗太阳",
+  "tagline": "引力朝盘心，边转边投，一级级合出照亮全场的太阳",
+  "genre": "物理合成",
+  "tags": ["单手", "连锁", "每日一局"],
+  "duration": "5 分钟一局",
+  "players": 1,
+  "controls": {
+    "desktop": "鼠标绕圈瞄准，点击投放；或 ← → 转动，空格投放，C 装彗星",
+    "touch": "手指绕圈拖动瞄准，松手投放；点左下角装彗星"
+  },
+  "colors": { "bg": "#1b3d5b", "fg": "#f1e6cb", "accent": "#d3a653" },
+  "best": { "key": "ccgame:make-a-sun:best", "path": "", "label": "最高 {v} 分" }
+}

@@ -1,0 +1,7 @@
+{
+  "slug": "ink-crane", "title": "墨鹤", "tagline": "按住俯冲，松开腾空，把一路飞成一幅水墨长卷",
+  "genre": "单键滑翔", "tags": ["单手", "水墨", "节奏感"], "duration": "2–5 分钟一局", "players": 1,
+  "controls": { "desktop": "下坡按住空格或鼠标，上坡松开", "touch": "下坡按住屏幕，上坡松开" },
+  "colors": { "bg": "#f0eee7", "fg": "#1d2127", "accent": "#bf3021" },
+  "best": { "key": "ccgame:ink-crane:best", "path": "", "label": "最高 {v} 画意" }
+}

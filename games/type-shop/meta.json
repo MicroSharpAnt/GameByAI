@@ -1,0 +1,15 @@
+{
+  "slug": "type-shop",
+  "title": "活字铺",
+  "tagline": "拆偏旁、合新字，把古诗缺的那个字铸出来",
+  "genre": "汉字合成解谜",
+  "tags": ["汉字", "古诗", "解谜", "慢节奏"],
+  "duration": "2 分钟一版",
+  "players": 1,
+  "controls": {
+    "desktop": "拖动字块，或先点一块再点另一块；键盘：方向键选，空格拿，回车放，X 拆，Z 退，H 提示",
+    "touch": "手指拖动字块，或先点一块再点另一块"
+  },
+  "colors": { "bg": "#2a1a11", "fg": "#ffeecb", "accent": "#b3261a" },
+  "best": { "key": "ccgame:type-shop:save", "path": "stats.printed", "label": "印成 {v} 版诗" }
+}

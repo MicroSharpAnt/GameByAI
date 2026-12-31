@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>样板：磁青纸泥金</title><style>html,body{margin:0;height:100%;background:#070d1c;overflow:hidden}canvas{width:100%;height:100%;display:block}</style></head><body><canvas id="c"></canvas>
+<script src="../glkit.js"></script><script>
+const k=GLKit.create(document.getElementById('c')),gl=k.gl; const cv=document.createElement('canvas');cv.width=1600;cv.height=1000;const x=cv.getContext('2d');
+// 用变粗细的线画一头狻猊似的兽首：r=泥金线，g=朱砂，b=石绿
+function brush(pts,w,col){ x.fillStyle=col; let L=[],R=[]; const P=[]; for(let i=0;i<pts.length-1;i++){ const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)]; for(let t=0;t<1;t+=.05){ const f=(a,b,c,d)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t); P.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]); } } P.push(pts.at(-1)); P.forEach((p,i)=>{ const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=i/(P.length-1),ww=w*(.18+.82*Math.sin(Math.PI*Math.pow(u,.7)))*(1+.14*Math.sin(i*1.7)); const nx=-(b[1]-a[1])/d*ww,ny=(b[0]-a[0])/d*ww; L.push([p[0]+nx,p[1]+ny]);R.unshift([p[0]-nx,p[1]-ny]); }); x.beginPath(); [...L,...R].forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p)); x.fill(); }
+const G='#f00',mir=(f)=>{f(1);f(-1)}; x.translate(800,470); x.globalCompositeOperation='lighter';
+mir(s=>{ const m=a=>a.map(([p,q])=>[p*s,q]); for(let r=0;r<9;r++){ const a=-1.35+r*.33,rr=250+(r%2)*34,cx=Math.cos(a)*rr,cy=Math.sin(a)*rr*.92+10; const pts=[]; for(let t=0;t<=1;t+=.09){ const an=a*1.0+t*5.2,rad=66*(1-t)*(1+.1*(r%3)); pts.push([cx+Math.cos(an)*rad,cy+Math.sin(an)*rad]); } brush(m(pts),6.4,G); brush(m([[cx*.62,cy*.62],[cx*.78,cy*.80],[cx*.93,cy*.9]]),4.2,G); }
+ brush(m([[18,-172],[80,-206],[158,-176],[206,-98],[214,0],[176,96],[110,170]]),6,G); brush(m([[34,-96],[84,-134],[146,-120],[178,-70]]),9.5,G); brush(m([[40,-104],[92,-150],[158,-132],[190,-86]]),3.4,G);
+ brush(m([[46,-58],[84,-86],[128,-72],[146,-44],[112,-26],[70,-30],[46,-58]]),4.4,G); x.fillStyle='#0f0'; x.beginPath(); x.ellipse(98*s,-54,21,21,0,0,7); x.fill(); x.fillStyle=G; x.beginPath(); x.ellipse(98*s,-54,8,8,0,0,7); x.fill();
+ brush(m([[12,-70],[24,-20],[56,22],[44,52],[8,58]]),6,G); brush(m([[18,40],[34,28],[44,42]]),4,G); brush(m([[0,82],[60,78],[120,60],[156,76],[150,112],[96,138],[0,148]]),5.4,G); for(let i=0;i<4;i++) brush(m([[14+i*32,84-i*3],[24+i*32,112-i*4],[34+i*30,84-i*4]]),3.6,G); brush(m([[104,72],[122,122],[134,72]]),5,G); brush(m([[0,120],[34,124],[62,110]]),13,'#0f0');
+ brush(m([[178,-150],[232,-210],[226,-268],[186,-252],[170,-196]]),5.4,G); for(let i=0;i<3;i++) brush(m([[60+i*30,30+i*10],[190+i*26,30+i*34],[290+i*14,4+i*40]]),2.6,G); });
+brush([[-40,-150],[0,-196],[40,-150],[0,-128],[-40,-150]],5,G); x.fillStyle='#0f0'; x.beginPath(); x.ellipse(0,-160,15,13,0,0,7); x.fill(); 
+x.setTransform(1,0,0,1,0,0); for(let i=0;i<46;i++){ const px=(i*379)%1600,py=(i*233)%1000,dx=px-800,dy=py-470; if(dx*dx+dy*dy<430*430) continue; x.fillStyle='#00f'; x.globalAlpha=.5+.5*((i*7)%5)/5; x.beginPath(); x.arc(px,py,2+(i%4),0,7); x.fill(); } x.globalAlpha=1; for(const y of [66,934]) for(let i=0;i<34;i++){ const bx=40+i*46; brush([[bx,y],[bx+10,y-14],[bx+24,y-10],[bx+24,y+6],[bx+12,y+6],[bx+12,y-3]],3,G); brush([[bx-6,y+15],[bx+20,y+18],[bx+42,y+13]],2,G); }
+const art=k.texture(cv);
+const mk=w=>k.program(`uniform sampler2D art;uniform vec2 res;in vec2 uv;out vec4 o;
+ vec2 A(vec2 u){ float r=res.x/res.y,a=1.6; return r>a?vec2((u.x-.5)*r/a+.5,u.y):vec2(u.x,(u.y-.5)*a/r+.5); }
+ void main(){ vec2 q=A(uv); vec3 t=textureLod(art,q,.4).rgb; vec3 tb=textureLod(art,q,2.6).rgb; float in01=step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.); t*=in01; tb*=in01; vec2 p=q*vec2(1600.,1000.);
+  float fib=0.; for(int i=0;i<3;i++){ vec2 f=p*rot(float(i)*1.1+.3)*vec2(.012,.17)+float(i)*31.; fib+=smoothstep(.70,.86,vnoise(f))*.5; } float mott=fbm(p*.007);
+  vec3 a=mix(vec3(.0065,.017,.046),vec3(.014,.036,.082),mott)+vec3(.006,.012,.02)*fib; a*=.86+.3*vnoise(p*.7); float h=.9*fib+.8*vnoise(p*.35),rough=.82,metal=0.;
+  float worn=smoothstep(.30,.52,fbm(p*.045)+.28*vnoise(p*.5)); float gold=smoothstep(.25,.6,t.r+t.b)*mix(.35,1.,worn); vec2 fl=worley(p*.16); vec3 gc=mix(vec3(.72,.42,.115),vec3(.98,.70,.30),fl.x*.9); a=mix(a,gc,gold); metal=gold*.96; rough=mix(rough,.27+.22*vnoise(p*.4),gold); h+=2.6*tb.r+gold*(1.1+.7*(fl.y-fl.x)+.5*vnoise(p*.9));
+  float cin=smoothstep(.3,.7,t.g)*(1.-gold); a=mix(a,vec3(.52,.035,.018)*(.8+.4*vnoise(p*.6)),cin*.94); h+=1.3*cin; rough=mix(rough,.7,cin);
+  o=${w==='a'?'vec4(a,1.)':'vec4(h*res.y/1000.,rough,metal,0.)'}; }`);
+const pa=mk('a'),ph=mk('h'),lit=k.relief({lights:2,steps:14,ao:8}),post=k.post(); let A,H,S; function size(){ if(!k.resize()&&A)return; [A,H,S].forEach(t=>t&&t.free()); A=k.target(k.w,k.h);H=k.target(k.w,k.h,{mip:true});S=k.target(k.w,k.h); }
+let mx=.38,my=.72,auto=true; addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=1-e.clientY/innerHeight;auto=false});
+function frame(t){ size(); const s=k.h/900,T=t/1000; if(auto){mx=.5+.24*Math.sin(T*.5);my=.66+.12*Math.cos(T*.37);} k.pass(pa,A,{art,res:[k.w,k.h]}); k.pass(ph,H,{art,res:[k.w,k.h]});
+ k.mip(H); lit(S,{albedo:A,height:H,time:T,hscale:1.25,lamps:[{x:mx*k.w,y:my*k.h,z:210*s,size:50*s,range:900*s,color:[7.8,5.6,3.5]},{x:k.w*.9,y:k.h*.1,z:240*s,size:80*s,range:900*s,color:[.5,.9,1.7]}],sky:[.07,.09,.13],ground:[.03,.03,.05],aoR:7*s,aoK:.8,env:1.5});
+ post(S,null,{bloom:.6,threshold:.85,exposure:1.25,grain:.03,vignette:.5,contrast:1.05,time:T,shadowTint:[.93,.98,1.1],lightTint:[1.04,1.,.93]}); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+</script></body></html>

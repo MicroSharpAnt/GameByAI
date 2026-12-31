@@ -1,0 +1,15 @@
+{
+  "slug": "night-scroll",
+  "title": "夜行录",
+  "tagline": "打牌花的是时间，把符贴在妖怪动手的那一刻",
+  "genre": "牌组构筑爬塔",
+  "tags": ["策略", "卡牌", "志怪", "可续玩"],
+  "duration": "30 分钟一局",
+  "players": 1,
+  "controls": {
+    "desktop": "拖牌到妖怪身上，或点牌再点目标；空格候一刻，数字键选牌",
+    "touch": "点牌再点妖怪，或直接拖过去；符牌点漏箭上的一刻"
+  },
+  "colors": { "bg": "#0f1d30", "fg": "#f0e5cb", "accent": "#e6c475" },
+  "best": { "key": "ccgame:night-scroll:best", "path": "", "label": "最远 {v} 里" }
+}

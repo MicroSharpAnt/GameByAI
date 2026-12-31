@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>样板：木活字</title><style>html,body{margin:0;height:100%;background:#120c08;overflow:hidden}canvas{width:100%;height:100%;display:block}</style></head><body><canvas id="c"></canvas>
+<script src="../glkit.js"></script><script>
+const k=GLKit.create(document.getElementById('c')),gl=k.gl; const chars='春江潮水连海平明月共生滟随波千里何处无'.split('');
+const at=document.createElement('canvas');at.width=1024;at.height=1024;const x=at.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1024,1024);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.filter='blur(1.6px)';x.font='900 176px "Songti SC","STSong",serif';chars.forEach((c,i)=>x.fillText(c,i%4*204+102+8,(i/4|0)*204+102+6));
+const atlas=k.texture(at);
+const mat=(which)=>k.program(`uniform sampler2D atlas;uniform vec2 res;uniform vec4 B[19];uniform float rotz[19];in vec2 uv;out vec4 o;
+ float grain(vec2 p,float s){ p=p*rot(.02*s); float w=fbm(p*vec2(.006,.03)+s*7.)*9.; float r=sin(p.y*.32+w+fbm(p*vec2(.02,.2)+s)*3.); return .5+.5*r; }
+ void main(){ vec2 p=uv*res; float S=res.y/900.; vec2 q=p/S; float h=0.,rough=.62,metal=0.; 
+  // 旧木案
+  float plank=floor(q.y/150.); float g=grain(q*vec2(.8,1.),plank+3.); vec3 a=mix(vec3(.050,.024,.012),vec3(.135,.066,.030),g*.65+.35*fbm(q*vec2(.004,.05)+plank)); float seam=abs(fract(q.y/150.)-.5)*150.; seam=75.-seam; h=-4.5*smoothstep(2.6,0.,seam)-1.6*pow(fbm(q*vec2(.01,.12)+plank*3.),2.); a*=1.-.7*smoothstep(3.,0.,seam);
+  float stain=smoothstep(.62,.74,fbm(q*.006+4.)); a=mix(a,vec3(.012,.011,.012),stain*.75); rough=mix(rough,.3,stain*.6);
+  for(int i=0;i<19;i++){ vec2 d=(q-B[i].xy)*rot(rotz[i]); float sd=sdBox(d,vec2(47.),5.); if(sd<1.){ float s=float(i)*1.7; float gr=grain(d*1.5+s*91.,s); vec3 w=mix(vec3(.30,.135,.050),vec3(.60,.335,.150),gr*.55+.45*hash12(vec2(s,2.))); w*=.82+.3*fbm(d*.06+s*9.);
+    float body=22.*smoothstep(0.,-4.,sd); float edge=smoothstep(-6.,-1.5,sd); w=mix(w,w*1.35+.02,edge*.5*vnoise(d*.35+s));
+    vec2 cell=vec2(float(i%4),float(i/4)); vec2 guv=(cell*204.+vec2(110.,108.)+vec2(d.x,-d.y)*1.92)/1024.; guv.y=1.-guv.y; float t=texture(atlas,guv).r*step(abs(d.x),46.)*step(abs(d.y),46.); float face=smoothstep(.25,.85,t);
+    float ink=B[i].w*face; w=mix(w,vec3(.010,.009,.011),ink*.96); a=w; rough=mix(.52-.12*gr,.16,ink); h=body+9.*smoothstep(.12,.9,t)-.7*gr-1.2*step(.75,vnoise(d*.12+s*3.))*vnoise(d*.8); } }
+  o=${which==='a'?'vec4(a,1.)':'vec4(h*S,rough,metal,0.)'}; }`);
+const pa=mat('a'),ph=mat('h'),lit=k.relief({lights:2,steps:30,ao:14}),post=k.post(); let A,H,S;
+function size(){ if(!k.resize()&&A)return; [A,H,S].forEach(t=>t&&t.free()); A=k.target(k.w,k.h);H=k.target(k.w,k.h,{mip:true});S=k.target(k.w,k.h); }
+const B=new Float32Array(76),R=new Float32Array(19); for(let i=0;i<19;i++){ const col=i%6,row=i/6|0; const j=n=>Math.sin(i*12.9+n*78.2)*.5; B.set([250+col*118+j(1)*16+(row%2)*30, 690-row*132+j(2)*14, 0, [0,3,7,8,12].includes(i)?1:0],i*4); R[i]=j(3)*.16; }
+let mx=.32,my=.78; addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=1-e.clientY/innerHeight});
+function frame(t){ size(); const s=k.h/900,off=(k.w/s-1100)/2-20,b=B.slice(); for(let i=0;i<19;i++) b[i*4]+=off; 
+ k.pass(pa,A,{atlas,res:[k.w,k.h],B:b,rotz:R}); k.pass(ph,H,{atlas,res:[k.w,k.h],B:b,rotz:R});
+ k.mip(H); lit(S,{albedo:A,height:H,time:t/1000,lamps:[{x:mx*k.w,y:my*k.h,z:235*s,size:60*s,range:1050*s,color:[6.4,4.2,2.25]}],sun:{dir:[.7,-.3,.5],color:[.10,.16,.26],soft:.5},sky:[.055,.065,.085],ground:[.035,.024,.016],aoR:16*s,aoK:1.5,env:.35});
+ post(S,null,{bloom:.35,threshold:1.1,exposure:1.05,grain:.035,vignette:.55,contrast:1.06,time:t/1000,shadowTint:[.95,.98,1.08],lightTint:[1.03,1.,.95]}); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+</script></body></html>

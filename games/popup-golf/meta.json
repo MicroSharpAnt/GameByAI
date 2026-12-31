@@ -1,0 +1,12 @@
+{
+  "slug": "popup-golf",
+  "title": "立体书高尔夫",
+  "tagline": "翻开一页就是一洞，拉动纸机关把球送进去",
+  "genre": "迷你高尔夫解谜",
+  "tags": ["物理", "解谜", "纸艺", "十八洞"],
+  "duration": "一洞不到一分钟，全书约 30 分钟",
+  "players": 1,
+  "controls": { "desktop": "按住球往后拉，松手击球；拖动书边的纸拉手操作机关", "touch": "按住球往后拉，松手击球；拖动书边的纸拉手操作机关" },
+  "colors": { "bg": "#2c625c", "fg": "#fffaf0", "accent": "#f7bf3f" },
+  "best": { "key": "ccgame:popup-golf:best", "path": "", "label": "一杆进洞 {v} 洞" }
+}

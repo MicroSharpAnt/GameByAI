@@ -1,0 +1,15 @@
+{
+  "slug": "storyteller",
+  "title": "说书人",
+  "tagline": "敲出拼音，字就自己上台，把故事演给满堂茶客看",
+  "genre": "拼音打字",
+  "tags": ["打字", "节奏", "汉字", "故事"],
+  "duration": "3–5 分钟一回",
+  "players": 1,
+  "controls": {
+    "desktop": "键盘敲拼音，空格拍醒木，Esc 歇口气",
+    "touch": "点屏幕上的拼音键盘，醒木举高时点一下拍下去"
+  },
+  "colors": { "bg": "#e3cb90", "fg": "#1c140e", "accent": "#b1281a" },
+  "best": { "key": "ccgame:storyteller:best", "path": "", "label": "最高 {v} 文" }
+}

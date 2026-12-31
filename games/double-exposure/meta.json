@@ -1,0 +1,15 @@
+{
+  "slug": "double-exposure",
+  "title": "重曝",
+  "tagline": "按下快门，刚才的你就成了影子，替你踩住踏板",
+  "genre": "时间循环解谜",
+  "tags": ["解谜", "动脑", "时间循环", "36 关"],
+  "duration": "每关 1–5 分钟",
+  "players": 1,
+  "controls": {
+    "desktop": "方向键或 WASD 走一格，空格等一格，回车按快门，Z 撤一步",
+    "touch": "滑动走一格，点一下等一格，红色按钮是快门"
+  },
+  "colors": { "bg": "#080706", "fg": "#f4eee0", "accent": "#ff3a22" },
+  "best": { "key": "ccgame:double-exposure:best", "path": "", "label": "拍好 {v} / 36 张" }
+}

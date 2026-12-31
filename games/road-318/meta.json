@@ -1,0 +1,15 @@
+{
+  "slug": "road-318",
+  "title": "去拉萨",
+  "tagline": "替人送一封信，沿 318 国道从上海开到拉萨",
+  "genre": "公路竞速",
+  "tags": ["公路", "甩尾", "风景", "电台"],
+  "duration": "全程约 13 分钟，单段 1 分钟，可分几次开",
+  "players": 1,
+  "controls": {
+    "desktop": "↑ 加油，← → 转向，↓ 刹车，入弯按住空格甩尾，松开加力，R 换台",
+    "touch": "自动加油，按住左、右半边转向，手指下压甩尾，两边一起按刹车"
+  },
+  "colors": { "bg": "#1f5a8c", "fg": "#fdfbf4", "accent": "#cf3f2c" },
+  "best": { "key": "ccgame:road-318:best", "path": "place", "label": "最远开到{v}" }
+}

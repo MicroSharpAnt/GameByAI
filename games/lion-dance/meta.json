@@ -1,0 +1,12 @@
+{
+  "slug": "lion-dance",
+  "title": "狮跃梅花桩",
+  "tagline": "桩距就是节拍，整段锣鼓由你的狮脚踩响",
+  "genre": "节奏",
+  "tags": ["音乐", "一键上手", "七首曲子"],
+  "duration": "一首约 90 秒",
+  "players": 1,
+  "controls": { "desktop": "空格或 F / J 踩桩，长板凳按住再松", "touch": "点屏幕踩桩，长板凳按住再松" },
+  "colors": { "bg": "#d3291c", "fg": "#f5ead2", "accent": "#f5b51d" },
+  "best": { "key": "ccgame:lion-dance:best", "path": "", "label": "单曲最高 {v} 分" }
+}

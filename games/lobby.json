@@ -1,0 +1,118 @@
+[
+ {
+  "slug": "make-a-sun",
+  "time": "01:21",
+  "moods": [
+   "放松",
+   "动脑"
+  ],
+  "font": "song",
+  "pick": true
+ },
+ {
+  "slug": "thousand-li",
+  "time": "01:29",
+  "moods": [
+   "放松",
+   "动脑"
+  ],
+  "font": "kai",
+  "pick": true
+ },
+ {
+  "slug": "ink-crane",
+  "time": "03:05",
+  "moods": [
+   "手速",
+   "放松"
+  ],
+  "font": "kai",
+  "pick": true
+ },
+ {
+  "slug": "popup-golf",
+  "time": "03:13",
+  "moods": [
+   "动脑",
+   "放松"
+  ],
+  "font": "yuan",
+  "pick": true
+ },
+ {
+  "slug": "circle-trap",
+  "time": "03:35",
+  "moods": [
+   "手速"
+  ],
+  "font": "kai",
+  "pick": false
+ },
+ {
+  "slug": "lion-dance",
+  "time": "03:35",
+  "moods": [
+   "手速"
+  ],
+  "font": "hei",
+  "pick": false
+ },
+ {
+  "slug": "storyteller",
+  "time": "03:36",
+  "moods": [
+   "故事",
+   "手速"
+  ],
+  "font": "song",
+  "pick": false
+ },
+ {
+  "slug": "road-318",
+  "time": "03:36",
+  "moods": [
+   "手速",
+   "故事"
+  ],
+  "font": "hei",
+  "pick": false
+ },
+ {
+  "slug": "sand-mural",
+  "time": "03:38",
+  "moods": [
+   "动脑",
+   "放松"
+  ],
+  "font": "kai",
+  "pick": false
+ },
+ {
+  "slug": "double-exposure",
+  "time": "03:39",
+  "moods": [
+   "动脑"
+  ],
+  "font": "song",
+  "pick": true
+ },
+ {
+  "slug": "type-shop",
+  "time": "03:39",
+  "moods": [
+   "动脑"
+  ],
+  "font": "song",
+  "pick": false
+ },
+ {
+  "slug": "night-scroll",
+  "time": "03:39",
+  "moods": [
+   "动脑",
+   "故事"
+  ],
+  "font": "kai",
+  "pick": false
+ }
+]

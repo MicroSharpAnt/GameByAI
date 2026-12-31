@@ -1,0 +1,12 @@
+{
+  "slug": "circle-trap",
+  "title": "画地为牢",
+  "tagline": "皮影戏台上走一圈，光迹首尾接上，圈里的妖怪全收走",
+  "genre": "割草生存",
+  "tags": ["皮影戏", "走位", "单指", "三选一升级"],
+  "duration": "10 分钟一局",
+  "players": 1,
+  "controls": { "desktop": "移动鼠标或 WASD 走动，绕妖怪画圈", "touch": "单指拖动走动，绕妖怪画圈" },
+  "colors": { "bg": "#f0b45c", "fg": "#2a1108", "accent": "#d42610" },
+  "best": { "key": "ccgame:circle-trap:best", "path": "", "label": "最高得彩 {v}" }
+}
